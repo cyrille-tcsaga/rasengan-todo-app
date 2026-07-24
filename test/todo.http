@@ -1,0 +1,44 @@
+@baseUrl = http://localhost:3000
+
+### Health check
+GET {{baseUrl}}/health
+
+### Welcome route
+GET {{baseUrl}}/
+
+### List all todos (vide au départ)
+GET {{baseUrl}}/api/todos
+
+### Créer un todo
+POST {{baseUrl}}/api/todos
+Content-Type: application/json
+
+{
+  "title": "Apprendre Rasengan Server"
+}
+
+### Créer un todo invalide (sans title) -> 400 via le middleware requireTitle
+POST {{baseUrl}}/api/todos
+Content-Type: application/json
+
+{}
+
+### Récupérer un todo par id
+GET {{baseUrl}}/api/todos/1
+
+### Récupérer un todo inexistant -> 404
+GET {{baseUrl}}/api/todos/999
+
+### Mettre à jour un todo (le marquer comme fait)
+PATCH {{baseUrl}}/api/todos/1
+Content-Type: application/json
+
+{
+  "done": true
+}
+
+### Supprimer un todo -> 204
+DELETE {{baseUrl}}/api/todos/1
+
+### Supprimer à nouveau le même todo -> 404
+DELETE {{baseUrl}}/api/todos/1
